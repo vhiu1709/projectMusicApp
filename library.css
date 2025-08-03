@@ -1,0 +1,336 @@
+:root {
+  --background: #121212;
+  --surface1: #181818;
+  --surface2: #282828;
+  --primary: #1db954;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #535353;
+  --hover-overlay: rgba(255, 255, 255, 0.1);
+  --font-family: "Inter", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.library-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem 2rem;
+  gap: 1.5rem;
+}
+
+.library-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--surface2);
+  padding-bottom: 1rem;
+}
+
+.library-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-right: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab {
+  background-color: var(--surface2);
+  color: var(--text-secondary);
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 50px;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab:hover {
+  background-color: #3a3a3a;
+  color: var(--text-primary);
+}
+
+.tab.active {
+  background-color: var(--primary);
+  color: var(--background);
+}
+
+.library-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--surface2);
+  border-radius: 50px;
+  padding: 0 1rem;
+  flex-grow: 1;
+  max-width: 400px;
+}
+
+.search-bar svg {
+    color: var(--text-secondary);
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.75rem 0.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.control-group select, .control-group button {
+    background-color: var(--surface2);
+    color: var(--text-primary);
+    border: 1px solid var(--text-tertiary);
+    border-radius: 4px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.view-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-toggle button.active {
+    color: var(--text-primary);
+    background-color: var(--surface2);
+}
+
+
+.library-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem; /* for scrollbar */
+}
+
+/* Scrollbar styling */
+.library-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.library-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.library-content::-webkit-scrollbar-thumb {
+  background: var(--surface2);
+  border-radius: 4px;
+}
+
+.library-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--surface1);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  background-color: var(--surface2);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  background-color: var(--surface2);
+  object-fit: cover;
+}
+
+.card-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-header, .list-item {
+  display: grid;
+  grid-template-columns: 40px 4fr 2fr 2fr 100px 50px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--surface2);
+}
+
+.list-header {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  z-index: 10;
+}
+
+.list-item {
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.list-item:hover {
+  background-color: var(--hover-overlay);
+}
+
+.list-item-title-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.list-item-cover {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.list-item-title {
+    font-weight: 500;
+}
+.list-item-artist {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.list-item-album, .list-item-date, .list-item-duration {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.list-item-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+.list-item-actions button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+.list-item:hover .list-item-actions button {
+    opacity: 1;
+}
+.list-item-actions button:hover {
+    color: var(--text-primary);
+}
+
+
+.no-results {
+    text-align: center;
+    margin-top: 4rem;
+    color: var(--text-secondary);
+}
+.no-results h2 {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .library-container {
+        padding: 1rem;
+    }
+    .library-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .library-header h1 {
+        margin-bottom: 1rem;
+    }
+    .library-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-bar {
+        max-width: none;
+    }
+    .list-header, .list-item {
+        grid-template-columns: 3fr 2fr 80px;
+        padding: 0.5rem;
+    }
+    .list-item-album, .list-item-date, .list-header .list-header-album, .list-header .list-header-date {
+        display: none;
+    }
+}
